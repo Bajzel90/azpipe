@@ -1,0 +1,29 @@
+# Optional ~/.config/azpipe/keymap.yaml. Omitted actions use defaults.
+global:
+  nextPanel: tab
+  previousPanel: shift+tab
+  previousView: "["
+  nextView: "]"
+  down: [j, down]
+  up: [k, up]
+  refresh: ctrl+r
+  exportLogs: e
+  openAzure: o
+  presets: p
+presetEditor:
+  edit: enter
+  save: ctrl+s
+stageSelector:
+  toggleStage: space
+
+# Context-specific actions (these may reuse global keys):
+runs:
+  cancel: c
+  rerun: r
+stages:
+  cancel: c
+cancelDialog:
+  confirm: enter
+  cancel: esc
+rerunLoading:
+  cancel: esc
