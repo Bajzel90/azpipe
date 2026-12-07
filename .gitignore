@@ -1,0 +1,22 @@
+# Local configuration and credentials
+config.yaml
+keymap.yaml
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+# Downloaded logs and diagnostics
+logs/
+*.log
+*.tmp
+# Build outputs
+/azrun
+/azrun.exe
+*.test
+*.out
+coverage.txt
+.DS_Store
+.idea/
+.vscode/

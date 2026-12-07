@@ -1,0 +1,22 @@
+# Copy to ~/.config/azpipe/config.yaml and replace placeholders.
+organization: your-organization
+project: your-project
+# Choose either pipeline IDs or a folder to discover pipelines.
+pipelines: [123]
+# rootFolder: MyPipelines
+# Refresh intervals in seconds; 0 disables automatic refresh.
+# refresh:
+#   pipelines: 0
+#   runs: 3
+#   tasks: 0
+presets:
+  - name: Example DEV
+    pipeline: 123
+    branch: main
+    stages: [Dev]
+    selectedStages: [Dev]
+    parameters: {}
+logs:
+  downloadDir: ~/Downloads/azpipe
+tui:
+  leftWidthPercent: 30
