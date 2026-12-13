@@ -77,7 +77,7 @@ func Authenticate() (string, error) {
 
 // apiURL builds a project-scoped REST URL and preserves explicit API versions.
 func (a *Client) apiURL(path string) string {
-	endpoint := fmt.Sprintf("https://dev.azure.com/%s/%s/_apis/%s", a.Org, a.Project, path)
+	endpoint := fmt.Sprintf("https://dev.azure.com/%s/%s/_apis/%s", url.PathEscape(a.Org), url.PathEscape(a.Project), path)
 	if strings.Contains(path, "api-version=") {
 		return endpoint
 	}

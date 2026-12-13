@@ -17,3 +17,21 @@ func TestAPIURL(t *testing.T) {
 		}
 	}
 }
+
+func TestAPIURLEncodesOrganizationAndProject(t *testing.T) {
+	for _, tc := range []struct {
+		name, org, project, want string
+	}{
+		{"spaces", "example org", "Team Project", "https://dev.azure.com/example%20org/Team%20Project/_apis/build/builds?api-version=7.1"},
+		{"reserved characters", "example-org", "Team #1?", "https://dev.azure.com/example-org/Team%20%231%3F/_apis/build/builds?api-version=7.1"},
+		{"unicode", "example-org", "Zespół", "https://dev.azure.com/example-org/Zesp%C3%B3%C5%82/_apis/build/builds?api-version=7.1"},
+		{"literal percent", "example-org", "Team%20Project", "https://dev.azure.com/example-org/Team%2520Project/_apis/build/builds?api-version=7.1"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			client := Client{Org: tc.org, Project: tc.project}
+			if got := client.apiURL("build/builds"); got != tc.want {
+				t.Fatalf("apiURL() = %q, want %q", got, tc.want)
+			}
+		})
+	}
+}
